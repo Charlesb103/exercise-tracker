@@ -62,16 +62,16 @@ app.post('/api/users', (req, res) => {
     if(data) {
       return res.json({ status: 'error', error_msg: 'Username already exists' });
     }
-  });
 
-  //Create new user
-  const user = new User({ username });
-  user.save((err, data) => {
-    if (err) {
-      res.json({ status: 'error', error_msg: 'Error saving user' });
-    } else {
-      res.json({ username: data.username, _id: data._id });
-    }
+    //Create new user
+    const user = new User({ username });
+    user.save((err, data) => {
+      if (err) {
+        res.json({ status: 'error', error_msg: 'Error saving user' });
+      } else {
+        res.json({ username: data.username, _id: data._id });
+      }
+    });
   });
 });
 
